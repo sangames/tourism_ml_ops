@@ -43,8 +43,8 @@ with st.form("customer_profile"):
     submitted = st.form_submit_button("Estimate purchase likelihood", type="primary")
 
 if submitted:
-    # Match the category normalization used during training.
-    occupation_value = "Freelancer" if occupation == "Free Lancer" else occupation
+    # Training stores occupations in lower case. The model ignores a value it doesn't know.
+    occupation_value = "freelancer" if occupation == "Free Lancer" else occupation.lower()
     profile = pd.DataFrame([{
         "Age": age,
         "CityTier": city_tier,

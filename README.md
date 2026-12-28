@@ -4,6 +4,33 @@
 
 This project develops a reproducible model to help Visit with Us prioritize customer outreach for its Wellness Tourism Package. It includes dataset validation, preparation, model tuning and evaluation, an automated GitHub Actions workflow, and a Streamlit application.
 
+Built as coursework for the Great Learning AI and machine learning program.
+
+**Demo:** [Wellness Package Interest Predictor](https://tourismmlops-gl-aiml-saminathans.streamlit.app/)
+
+## Results
+
+On customers held back from training:
+
+| Measure | Value |
+|---|---|
+| ROC-AUC | 0.93 |
+| Average precision | 0.78 |
+| Precision | 0.73 |
+| Recall | 0.62 |
+
+At the 0.5 threshold it finds 62% of the buyers, and 73% of the customers it picks do buy. Current numbers are in `reports/metrics.json`.
+
+## Run it
+
+```bash
+pip install -r requirements.txt pytest
+python -m pytest
+streamlit run app.py
+```
+
+To train again, run `python -m src.data_validation`, `python -m src.prepare_data` and `python -m src.train_model` in that order.
+
 ## Dataset
 
 The registered dataset is `data/tourism.csv`, containing 4,128 customer records and 20 meaningful columns. The dataframe index column is removed during data registration. The target, `ProdTaken`, contains 797 purchases and 3,331 non-purchases. The source has no missing fields or exact duplicate rows. Obvious label variants in `Gender` and `Occupation` are standardized.
